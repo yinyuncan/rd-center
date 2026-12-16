@@ -1,0 +1,21 @@
+# ── 台账(本地运行时数据,bot 与后台共享;首次部署为空数组) ──
+ledger/*.json
+
+# ── 数据产物 ──
+data/backups/
+data/uploads/
+data/archive/
+
+# README 截图用到的两张真实贴图(仓库需求里的示例)
+!data/uploads/20261216-98ug2l.png
+!data/uploads/20261216-hd5n83.png
+
+# ── 运行时文件 ──
+admin/server.log
+admin/server.pid
+admin/index.html.monolith.bak
+
+# ── 杂项 ──
+.DS_Store
+node_modules/
+*.tmp-*

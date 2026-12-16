@@ -6,10 +6,6 @@ data/backups/
 data/uploads/
 data/archive/
 
-# README 截图用到的两张真实贴图(仓库需求里的示例)
-!data/uploads/20261216-98ug2l.png
-!data/uploads/20261216-hd5n83.png
-
 # ── 运行时文件 ──
 admin/server.log
 admin/server.pid

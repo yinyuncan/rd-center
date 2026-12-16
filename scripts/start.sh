@@ -16,9 +16,21 @@ SERVER="$ROOT/admin/server.mjs"
 PORT="${RDC_ADMIN_PORT:-4319}"
 LOG="$ROOT/admin/server.log"
 PIDFILE="$ROOT/admin/server.pid"
+LEDGER="$ROOT/ledger"
 
 NODE="$(command -v node || true)"
 [ -n "$NODE" ] || { echo "❌ 找不到 node(需 Node 18+,零依赖但要用 ESM)"; exit 1; }
+
+# 台账播种:缺哪个 json 就从 templates/ 复制(已存在的不碰)
+seed_ledger() {
+  [ -d "$LEDGER/templates" ] || return 0
+  for f in backlog team-status devlog repos; do
+    if [ ! -f "$LEDGER/$f.json" ] && [ -f "$LEDGER/templates/$f.json" ]; then
+      cp "$LEDGER/templates/$f.json" "$LEDGER/$f.json"
+      echo "· 播种 ledger/$f.json"
+    fi
+  done
+}
 
 # 优先看 pidfile;没有 pidfile 时按"监听 127.0.0.1:$PORT 的进程"找(兼容 launchd 起的)
 running_pid() {
@@ -30,6 +42,7 @@ running_pid() {
 
 case "${1:-start}" in
   start)
+    seed_ledger
     pid=$(running_pid)
     if [ -n "$pid" ]; then
       echo "已在运行(PID $pid)— 如需重启:bash scripts/start.sh restart"
@@ -49,6 +62,7 @@ case "${1:-start}" in
     fi
     ;;
   restart)
+    seed_ledger
     pid=$(running_pid)
     if [ -n "$pid" ]; then
       kill "$pid" 2>/dev/null || true

@@ -43,7 +43,7 @@
 ```
 rd-center/
 ├── README.md            本文件
-├── ledger/              台账(4 个 json,bot 读写)
+├── ledger/              台账(4 个 json,bot 读写)+ templates/ 空模板
 ├── souls/               6 份 SOUL 模板(含 {{LEDGER_DIR}} 占位符)
 ├── scripts/             config.env + render_souls.sh + start.sh
 ├── data/
@@ -54,7 +54,13 @@ rd-center/
 └── admin/               管理后台
 ```
 
-`ledger/` 里的 4 个 json 是数据，首次部署可以是空数组 `[]`（team-status 需 6 个角色各一行，见下文「台账字段」）。
+4 个台账 json 是本地运行时数据（.gitignore 排除），**首次部署不用手建**：`scripts/start.sh` 启动时自动从 `ledger/templates/` 播种缺失的文件（已存在的不碰）。也可手动：
+
+```bash
+cd ledger && for f in backlog team-status devlog repos; do
+  [ -f "$f.json" ] || cp "templates/$f.json" "$f.json"
+done
+```
 
 ### 2. 渲染 SOUL 到 bot
 
@@ -116,12 +122,13 @@ rd-center/
 │   ├── backlog.json              需求池
 │   ├── team-status.json          角色忙闲(6 行,每角色写自己那行)
 │   ├── devlog.json               任务流水(每任务一条)
-│   └── repos.json                授权仓库清单(总闸)
+│   ├── repos.json                授权仓库清单(总闸)
+│   └── templates/                同名空模板(start.sh 自动播种缺失文件)
 ├── souls/                      SOUL 模板({{LEDGER_DIR}} 占位符)
 ├── scripts/
 │   ├── config.env                LEDGER_DIR 部署变量
 │   ├── render_souls.sh           模板渲染 → ~/.orca/bots/<bot>/SOUL.md
-│   └── start.sh                  后台启动/停止/重启/状态
+│   └── start.sh                  后台启动/停止/重启/状态(+台账播种)
 ├── data/
 │   ├── backups/                  写前自动备份(保 20 份)
 │   ├── uploads/                  贴图(bot 只读)

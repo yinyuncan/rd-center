@@ -1,0 +1,8 @@
+[
+  { "role": "项目经理",     "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" },
+  { "role": "需求管家",     "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" },
+  { "role": "GitHub监视员", "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" },
+  { "role": "设计师",       "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" },
+  { "role": "开发者",       "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" },
+  { "role": "QA",           "availability": "idle", "ongoing_task_id": null, "start_at": null, "status": "none" }
+]

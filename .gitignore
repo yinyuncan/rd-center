@@ -1,5 +1,6 @@
-# ── 台账(本地运行时数据,bot 与后台共享;首次部署为空数组) ──
+# ── 台账(本地运行时数据,bot 与后台共享;首次部署从 templates/ 播种) ──
 ledger/*.json
+!ledger/templates/
 
 # ── 数据产物 ──
 data/backups/
